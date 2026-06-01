@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Discrete Mathematics – Lec 5: Algorithms | Dr. Marwa A. Shehata</title>
+  <meta name="description" content="شرح تفاعلي لمحاضرة الرياضيات المتقطعة – الخوارزميات – د. مروة شحاتة، جامعة دلتا للعلوم والتكنولوجيا"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=JetBrains+Mono:wght@400;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="lecture5.css"/>
+</head>
+<body>
+
+<!-- ═══════════ HERO HEADER ═══════════ -->
+<header id="heroHeader">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-orbs">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+  </div>
+  <div class="hero-content">
+    <div class="course-badge">Discrete Mathematics</div>
+    <h1 class="hero-title">Lecture <span class="num">5</span></h1>
+    <h2 class="hero-subtitle">Ch3: الخوارزميات <span class="en">Algorithms</span></h2>
+    <p class="instructor">Dr. Marwa A. Shehata</p>
+    <p class="affil">Basis Science Dept. · Faculty of Engineering · Delta University for Science and Technology</p>
+    <div class="toc-chips">
+      <a href="#sec-concept" class="chip">مفهوم الخوارزمية</a>
+      <a href="#sec-linear" class="chip">البحث الخطي</a>
+      <a href="#sec-binary" class="chip">البحث الثنائي</a>
+      <a href="#sec-bubble" class="chip">فرز الفقاعة</a>
+      <a href="#sec-insertion" class="chip">فرز الإدخال</a>
+      <a href="#sec-bigo" class="chip">Big-O</a>
+      <a href="#sec-complexity" class="chip">تعقيد الخوارزميات</a>
+    </div>
+  </div>
+</header>
+
+<!-- ═══════════ STICKY NAV ═══════════ -->
+<nav id="stickyNav">
+  <div class="nav-inner">
+    <span class="nav-logo">DM · Lec 5</span>
+    <div class="nav-links">
+      <a href="#sec-concept">تعريف</a>
+      <a href="#sec-linear">Linear Search</a>
+      <a href="#sec-binary">Binary Search</a>
+      <a href="#sec-bubble">Bubble Sort</a>
+      <a href="#sec-insertion">Insertion Sort</a>
+      <a href="#sec-bigo">Big-O</a>
+      <a href="#sec-complexity">Complexity</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+<!-- ═══════════ SECTION 1: CONCEPT ═══════════ -->
+<section id="sec-concept" class="content-section">
+  <div class="section-header">
+    <div class="sec-num">01</div>
+    <div>
+      <h2 class="sec-title">مفهوم الخوارزمية <span class="en">Concept of Algorithms</span></h2>
+      <p class="sec-sub">ما هي الخوارزمية؟ وما خصائصها؟</p>
+    </div>
+  </div>
+
+  <div class="def-card glow-blue">
+    <div class="def-label">تعريف <span class="en">Definition</span></div>
+    <p class="def-text">
+      الخوارزمية هي <strong>متتالية منتهية من التعليمات الدقيقة</strong> لتنفيذ عملية حسابية أو حل مسألة معينة.
+    </p>
+    <p class="def-text-en">An algorithm is a <strong>finite sequence of precise instructions</strong> for performing a computation or for solving a problem.</p>
+  </div>
+
+  <h3 class="sub-heading">🔑 خصائص الخوارزمية <span class="en">Properties</span></h3>
+
+  <div class="props-grid">
+    <div class="prop-card" style="--accent:#6366f1">
+      <div class="prop-icon">📥</div>
+      <h4>المدخلات <span class="en">Input</span></h4>
+      <p>تأخذ الخوارزمية قيم مدخلات من مجموعة محددة.</p>
+    </div>
+    <div class="prop-card" style="--accent:#06b6d4">
+      <div class="prop-icon">📤</div>
+      <h4>المخرجات <span class="en">Output</span></h4>
+      <p>تُنتج الخوارزمية قيم مخرجات من مجموعة محددة تمثّل الحل.</p>
+    </div>
+    <div class="prop-card" style="--accent:#10b981">
+      <div class="prop-icon">📐</div>
+      <h4>الوضوح <span class="en">Definiteness</span></h4>
+      <p>كل خطوة في الخوارزمية يجب أن تكون محددة بدقة لا لبس فيها.</p>
+    </div>
+    <div class="prop-card" style="--accent:#f59e0b">
+      <div class="prop-icon">✅</div>
+      <h4>الصحة <span class="en">Correctness</span></h4>
+      <p>تُنتج الخوارزمية المخرجات الصحيحة لكل مجموعة من المدخلات.</p>
+    </div>
+    <div class="prop-card" style="--accent:#ef4444">
+      <div class="prop-icon">🔢</div>
+      <h4>الانتهاء <span class="en">Finiteness</span></h4>
+      <p>تُنتج الخوارزمية النتيجة بعد عدد منتهٍ من الخطوات.</p>
+    </div>
+    <div class="prop-card" style="--accent:#8b5cf6">
+      <div class="prop-icon">⚡</div>
+      <h4>الفعالية <span class="en">Effectiveness</span></h4>
+      <p>يمكن تنفيذ كل خطوة بدقة وفي وقت منتهٍ.</p>
+    </div>
+    <div class="prop-card" style="--accent:#ec4899">
+      <div class="prop-icon">🌐</div>
+      <h4>العمومية <span class="en">Generality</span></h4>
+      <p>تنطبق الخوارزمية على جميع مسائل الشكل المطلوب، لا على حالة خاصة فقط.</p>
+    </div>
+  </div>
+
+  <!-- Max Example -->
+  <div class="example-box">
+    <div class="example-tag">مثال · Example</div>
+    <h4>إيجاد أكبر عنصر في متتالية أعداد صحيحة</h4>
+    <div class="two-col">
+      <div>
+        <h5>الخطوات بالعربية:</h5>
+        <ol class="steps-list">
+          <li>ضع الحد الأقصى المؤقت يساوي أول عنصر في المتتالية.</li>
+          <li>قارن العنصر التالي بالحد الأقصى المؤقت؛ إن كان أكبر، حدّث الحد الأقصى.</li>
+          <li>كرر الخطوة 2 إن تبقّت عناصر.</li>
+          <li>توقف عند انتهاء العناصر. الحد الأقصى المؤقت هو الأكبر.</li>
+        </ol>
+      </div>
+      <div>
+        <div class="pseudo-block">
+          <div class="pseudo-title">procedure max(a₁, a₂, …, aₙ : integer)</div>
+          <pre>max := a₁
+for i := 2 to n
+  if max &lt; aᵢ then
+    max := aᵢ
+{max is the largest element}</pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive Max Demo -->
+    <div class="demo-area" id="maxDemo">
+      <h5 class="demo-title">🎮 جرّب بنفسك – Find Maximum</h5>
+      <div class="demo-input-row">
+        <input type="text" id="maxInput" placeholder="مثال: 3, 7, 2, 9, 1" class="demo-input"/>
+        <button class="demo-btn" onclick="runMaxDemo()">ابدأ ▶</button>
+        <button class="demo-btn secondary" onclick="resetMaxDemo()">إعادة</button>
+      </div>
+      <div class="array-visual" id="maxArray"></div>
+      <div class="demo-info" id="maxInfo">أدخل أرقاماً ثم اضغط ابدأ</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ SECTION 2: LINEAR SEARCH ═══════════ -->
+<section id="sec-linear" class="content-section alt-bg">
+  <div class="section-header">
+    <div class="sec-num">02</div>
+    <div>
+      <h2 class="sec-title">البحث الخطي <span class="en">Linear Search</span></h2>
+      <p class="sec-sub">أبسط خوارزميات البحث – O(n)</p>
+    </div>
+  </div>
+
+  <div class="algo-explain">
+    <p>🔍 تقوم بالبحث عن عنصر <strong>x</strong> في قائمة من العناصر المتمايزة <strong>a₁, a₂, …, aₙ</strong> أو تحديد أنه غير موجود.</p>
+    <p>تفحص العناصر <strong>واحداً تلو الآخر</strong> من البداية حتى تجد العنصر أو تصل للنهاية.</p>
+  </div>
+
+  <div class="two-col">
+    <div class="pseudo-block">
+      <div class="pseudo-title">procedure linear_search(x, a₁, a₂, …, aₙ)</div>
+      <pre>i := 1
+while (i ≤ n  and  x ≠ aᵢ)
+  i := i + 1
+if i ≤ n then
+  location := i
+else
+  location := 0
+return location</pre>
+    </div>
+    <div class="complexity-badge-container">
+      <div class="complexity-badge worst">
+        <span class="cb-label">Worst Case</span>
+        <span class="cb-val">O(n)</span>
+        <span class="cb-desc">العنصر في الأخير أو غير موجود → n مقارنة</span>
+      </div>
+      <div class="complexity-badge best">
+        <span class="cb-label">Best Case</span>
+        <span class="cb-val">O(1)</span>
+        <span class="cb-desc">العنصر في أول موضع → مقارنة واحدة</span>
+      </div>
+      <div class="complexity-badge avg">
+        <span class="cb-label">Average Case</span>
+        <span class="cb-val">O(n/2)</span>
+        <span class="cb-desc">في المتوسط n/2 مقارنة</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="demo-area">
+    <h5 class="demo-title">🎮 تجربة البحث الخطي</h5>
+    <div class="demo-input-row">
+      <input type="text" id="lsArray" placeholder="القائمة مثال: 4,2,7,1,9,3" class="demo-input"/>
+      <input type="number" id="lsTarget" placeholder="ابحث عن:" class="demo-input small"/>
+      <button class="demo-btn" onclick="startLinearSearch()">بحث ▶</button>
+      <button class="demo-btn secondary" onclick="resetLS()">إعادة</button>
+    </div>
+    <div class="array-visual" id="lsArray-vis"></div>
+    <div class="demo-info" id="lsInfo">أدخل القائمة والعنصر المطلوب</div>
+    <div class="step-controls" id="lsControls" style="display:none">
+      <button class="step-btn" onclick="stepLS()">خطوة التالية ⏭</button>
+      <span class="step-counter" id="lsStepCount">خطوة: 0</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ SECTION 3: BINARY SEARCH ═══════════ -->
+<section id="sec-binary" class="content-section">
+  <div class="section-header">
+    <div class="sec-num">03</div>
+    <div>
+      <h2 class="sec-title">البحث الثنائي <span class="en">Binary Search</span></h2>
+      <p class="sec-sub">أكثر كفاءةً بكثير – O(log n) – لكن يشترط أن تكون القائمة مرتبة</p>
+    </div>
+  </div>
+
+  <div class="info-cards-row">
+    <div class="info-card">
+      <div class="ic-icon">📋</div>
+      <h4>الشرط الأساسي</h4>
+      <p>القائمة يجب أن تكون <strong>مرتبة تصاعدياً</strong> مسبقاً.</p>
+    </div>
+    <div class="info-card">
+      <div class="ic-icon">✂️</div>
+      <h4>الفكرة</h4>
+      <p>في كل خطوة نُقسّم القائمة إلى <strong>نصفين</strong> ونتجاهل النصف الذي لا يحتوي على العنصر.</p>
+    </div>
+    <div class="info-card">
+      <div class="ic-icon">⚡</div>
+      <h4>الكفاءة</h4>
+      <p>للبحث في قائمة من مليون عنصر يحتاج فقط <strong>~20 مقارنة</strong> بدلاً من مليون!</p>
+    </div>
+  </div>
+
+  <!-- Worked Example 19 -->
+  <div class="example-box">
+    <div class="example-tag">مثال المحاضرة – البحث عن 19</div>
+    <div class="binary-trace">
+      <div class="bt-list">
+        <div class="bt-label">القائمة الأصلية (16 عنصر):</div>
+        <div class="bt-row" id="bt0">
+          <span class="bt-cell" data-i="0">1</span><span class="bt-cell" data-i="1">2</span><span class="bt-cell" data-i="2">3</span><span class="bt-cell" data-i="3">5</span>
+          <span class="bt-cell" data-i="4">6</span><span class="bt-cell" data-i="5">7</span><span class="bt-cell" data-i="6">8</span><span class="bt-cell mid" data-i="7">10</span>
+          <span class="bt-cell active" data-i="8">12</span><span class="bt-cell active" data-i="9">13</span><span class="bt-cell active" data-i="10">15</span><span class="bt-cell active" data-i="11">16</span>
+          <span class="bt-cell active" data-i="12">18</span><span class="bt-cell active found" data-i="13">19</span><span class="bt-cell active" data-i="14">20</span><span class="bt-cell active" data-i="15">22</span>
+        </div>
+        <p class="bt-note">الوسط = 10 &lt; 19 → نبحث في النصف الثاني ✅</p>
+      </div>
+      <div class="bt-list">
+        <div class="bt-label">النصف الثاني:</div>
+        <div class="bt-row">
+          <span class="bt-cell" data-i="8">12</span><span class="bt-cell" data-i="9">13</span><span class="bt-cell" data-i="10">15</span><span class="bt-cell mid" data-i="11">16</span>
+          <span class="bt-cell active" data-i="12">18</span><span class="bt-cell active found" data-i="13">19</span><span class="bt-cell active" data-i="14">20</span><span class="bt-cell active" data-i="15">22</span>
+        </div>
+        <p class="bt-note">الوسط = 16 &lt; 19 → نبحث في النصف الثاني ✅</p>
+      </div>
+      <div class="bt-list">
+        <div class="bt-label">النصف التالي:</div>
+        <div class="bt-row">
+          <span class="bt-cell mid" data-i="12">18</span>
+          <span class="bt-cell active found" data-i="13">19</span>
+          <span class="bt-cell" data-i="14">20</span><span class="bt-cell" data-i="15">22</span>
+        </div>
+        <p class="bt-note">الوسط = 19 → وُجد العنصر! الموضع 14 ✅</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="pseudo-block">
+      <div class="pseudo-title">procedure binary_search(x, a₁, a₂, …, aₙ : increasing)</div>
+      <pre>i := 1          {نقطة البداية}
+j := n          {نقطة النهاية}
+while i &lt; j
+  m := ⌊(i+j)/2⌋
+  if x &gt; aₘ then
+    i := m + 1
+  else
+    j := m
+if x = aᵢ then
+  location := i
+else
+  location := 0
+return location</pre>
+    </div>
+    <div class="complexity-badge-container">
+      <div class="complexity-badge worst">
+        <span class="cb-label">Worst Case</span>
+        <span class="cb-val">O(log n)</span>
+        <span class="cb-desc">في كل خطوة نُنصّف المجال → ⌊log₂n⌋ + 1 مقارنة</span>
+      </div>
+      <div class="complexity-badge best">
+        <span class="cb-label">Best Case</span>
+        <span class="cb-val">O(1)</span>
+        <span class="cb-desc">العنصر في المنتصف مباشرةً</span>
+      </div>
+      <div class="compare-table">
+        <table>
+          <tr><th>n</th><th>Linear</th><th>Binary</th></tr>
+          <tr><td>16</td><td>16</td><td>4</td></tr>
+          <tr><td>1,000</td><td>1,000</td><td>10</td></tr>
+          <tr><td>1,000,000</td><td>1,000,000</td><td>20</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="demo-area">
+    <h5 class="demo-title">🎮 تجربة البحث الثنائي (القائمة مرتبة تلقائياً)</h5>
+    <div class="demo-input-row">
+      <input type="text" id="bsArray" placeholder="أرقام مثال: 1,3,5,7,9,11,13,15" class="demo-input"/>
+      <input type="number" id="bsTarget" placeholder="ابحث عن:" class="demo-input small"/>
+      <button class="demo-btn" onclick="startBinarySearch()">بحث ▶</button>
+      <button class="demo-btn secondary" onclick="resetBS()">إعادة</button>
+    </div>
+    <div class="array-visual" id="bsArray-vis"></div>
+    <div class="demo-info" id="bsInfo">أدخل قائمة مرتبة والعنصر المطلوب</div>
+    <div class="step-controls" id="bsControls" style="display:none">
+      <button class="step-btn" onclick="stepBS()">خطوة التالية ⏭</button>
+      <span class="step-counter" id="bsStepCount">خطوة: 0</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ SECTION 4: BUBBLE SORT ═══════════ -->
+<section id="sec-bubble" class="content-section alt-bg">
+  <div class="section-header">
+    <div class="sec-num">04</div>
+    <div>
+      <h2 class="sec-title">فرز الفقاعة <span class="en">Bubble Sort</span></h2>
+      <p class="sec-sub">الأبطأ لكن الأسهل فهماً – O(n²)</p>
+    </div>
+  </div>
+
+  <div class="algo-explain">
+    <p>💭 <strong>الفكرة:</strong> قارن كل عنصرين متجاورين وبادلهما إذا كان الأول أكبر من الثاني. استمر في التمريرات حتى تصبح القائمة مرتبة.</p>
+    <p>يُشبه ارتفاع الفقاعات في الماء – العناصر الكبيرة "تطفو" تدريجياً نحو النهاية.</p>
+  </div>
+
+  <div class="two-col">
+    <div class="pseudo-block">
+      <div class="pseudo-title">procedure bubble_sort(a₁, …, aₙ : real numbers, n ≥ 2)</div>
+      <pre>for i := 1 to n-1        {عدد التمريرات}
+  for j := 1 to n-i
+    if aⱼ &gt; aⱼ₊₁ then
+      interchange aⱼ and aⱼ₊₁
+{a₁, …, aₙ is in increasing order}</pre>
+    </div>
+    <div class="trace-box">
+      <div class="trace-title">مثال: فرز [3, 2, 4, 1, 5]</div>
+      <div class="trace-table-wrap">
+        <table class="trace-table">
+          <thead><tr><th>التمريرة</th><th>الحالة</th><th>التبادلات</th></tr></thead>
+          <tbody>
+            <tr><td>البداية</td><td><code>3 2 4 1 5</code></td><td>-</td></tr>
+            <tr><td>Pass 1</td><td><code>2 3 1 4 5</code></td><td>3↔2، 4↔1</td></tr>
+            <tr><td>Pass 2</td><td><code>2 1 3 4 5</code></td><td>3↔1</td></tr>
+            <tr><td>Pass 3</td><td><code>1 2 3 4 5</code></td><td>2↔1</td></tr>
+            <tr><td>Pass 4</td><td><code class="sorted">1 2 3 4 5</code></td><td>لا تبادل ✅</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="complexity-row">
+    <div class="comp-explain">
+      <h4>🧮 حساب التعقيد Worst-Case:</h4>
+      <div class="comp-calc">
+        <p>التمريرة 1 → <strong>(n-1)</strong> مقارنة</p>
+        <p>التمريرة 2 → <strong>(n-2)</strong> مقارنة</p>
+        <p>⋮</p>
+        <p>التمريرة (n-1) → <strong>1</strong> مقارنة</p>
+        <div class="formula-box">
+          المجموع = (n-1) + (n-2) + ... + 1 = <strong>n(n-1)/2 = O(n²)</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="demo-area">
+    <h5 class="demo-title">🎮 تجربة فرز الفقاعة خطوة بخطوة</h5>
+    <div class="demo-input-row">
+      <input type="text" id="bubbleInput" placeholder="مثال: 5,3,8,1,4,2" class="demo-input"/>
+      <button class="demo-btn" onclick="startBubble()">ابدأ الفرز ▶</button>
+      <button class="demo-btn secondary" onclick="resetBubble()">إعادة</button>
+    </div>
+    <div class="array-visual" id="bubbleArray"></div>
+    <div class="demo-info" id="bubbleInfo">أدخل أرقاماً ثم اضغط ابدأ</div>
+    <div class="step-controls" id="bubbleControls" style="display:none">
+      <button class="step-btn" onclick="stepBubble()">خطوة التالية ⏭</button>
+      <button class="step-btn auto" onclick="autoBubble()" id="bubbleAutoBtn">تشغيل تلقائي ▶▶</button>
+      <span class="step-counter" id="bubbleStepCount">تمريرة: 0 | خطوة: 0</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ SECTION 5: INSERTION SORT ═══════════ -->
+<section id="sec-insertion" class="content-section">
+  <div class="section-header">
+    <div class="sec-num">05</div>
+    <div>
+      <h2 class="sec-title">فرز الإدخال <span class="en">Insertion Sort</span></h2>
+      <p class="sec-sub">يشبه ترتيب أوراق اللعب – O(n²) لكن أفضل عملياً من Bubble Sort</p>
+    </div>
+  </div>
+
+  <div class="algo-explain">
+    <p>🃏 <strong>الفكرة:</strong> ابنِ قائمة مرتبة واحداً واحداً. خذ كل عنصر جديد وأدرجه في مكانه الصحيح داخل الجزء المرتب بالفعل.</p>
+  </div>
+
+  <div class="two-col">
+    <div class="pseudo-block">
+      <div class="pseudo-title">procedure insertion_sort(a₁, …, aₙ : real numbers, n ≥ 2)</div>
+      <pre>for j := 2 to n
+  i := 1
+  while aⱼ &gt; aᵢ
+    i := i + 1
+  m := aⱼ
+  for k := 0 to j-i-1
+    aⱼ₋ₖ := aⱼ₋ₖ₋₁
+  aᵢ := m
+{a₁, …, aₙ is in increasing order}</pre>
+    </div>
+    <div class="trace-box">
+      <div class="trace-title">مثال: فرز [3, 2, 4, 1, 5]</div>
+      <div class="trace-table-wrap">
+        <table class="trace-table">
+          <thead><tr><th>الخطوة</th><th>العنصر المُدرج</th><th>القائمة</th></tr></thead>
+          <tbody>
+            <tr><td>البداية</td><td>-</td><td><code>3 | 2 4 1 5</code></td></tr>
+            <tr><td>j=2</td><td>2 → يُدرج قبل 3</td><td><code>2 3 | 4 1 5</code></td></tr>
+            <tr><td>j=3</td><td>4 → يبقى في مكانه</td><td><code>2 3 4 | 1 5</code></td></tr>
+            <tr><td>j=4</td><td>1 → يُدرج في البداية</td><td><code>1 2 3 4 | 5</code></td></tr>
+            <tr><td>j=5</td><td>5 → يبقى في مكانه</td><td><code class="sorted">1 2 3 4 5</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="comparison-cards">
+    <div class="cmp-card">
+      <h4>Bubble Sort vs Insertion Sort</h4>
+      <table class="cmp-table">
+        <tr><th></th><th>Bubble</th><th>Insertion</th></tr>
+        <tr><td>Worst Case</td><td>O(n²)</td><td>O(n²)</td></tr>
+        <tr><td>Best Case</td><td>O(n²)</td><td>O(n)</td></tr>
+        <tr><td>Swaps</td><td>كثيرة</td><td>أقل</td></tr>
+        <tr><td>عملياً</td><td>بطيء</td><td>أسرع للقوائم الصغيرة</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="demo-area">
+    <h5 class="demo-title">🎮 تجربة فرز الإدخال خطوة بخطوة</h5>
+    <div class="demo-input-row">
+      <input type="text" id="insertInput" placeholder="مثال: 5,3,8,1,4,2" class="demo-input"/>
+      <button class="demo-btn" onclick="startInsertion()">ابدأ الفرز ▶</button>
+      <button class="demo-btn secondary" onclick="resetInsertion()">إعادة</button>
+    </div>
+    <div class="array-visual" id="insertArray"></div>
+    <div class="demo-info" id="insertInfo">أدخل أرقاماً ثم اضغط ابدأ</div>
+    <div class="step-controls" id="insertControls" style="display:none">
+      <button class="step-btn" onclick="stepInsertion()">خطوة التالية ⏭</button>
+      <button class="step-btn auto" onclick="autoInsertion()" id="insertAutoBtn">تشغيل تلقائي ▶▶</button>
+      <span class="step-counter" id="insertStepCount">خطوة: 0</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ SECTION 6: BIG-O ═══════════ -->
+<section id="sec-bigo" class="content-section alt-bg">
+  <div class="section-header">
+    <div class="sec-num">06</div>
+    <div>
+      <h2 class="sec-title">نمو الدوال – Big-O Notation</h2>
+      <p class="sec-sub">كيف نقدّر كفاءة الخوارزميات رياضياً؟</p>
+    </div>
+  </div>
+
+  <div class="def-card glow-purple">
+    <div class="def-label">تعريف <span class="en">Definition</span></div>
+    <p class="def-text">
+      نقول إن نمو <strong>f(x)</strong> هو <strong>O(g(x))</strong> إذا وُجد ثابتان C و k بحيث:
+    </p>
+    <div class="formula-display">|f(x)| ≤ C · |g(x)|&nbsp;&nbsp; كلما كان x &gt; k</div>
+    <p class="def-text" style="margin-top:12px">C و k يُسمّيان <strong>الشهود (Witnesses)</strong> على العلاقة.</p>
+  </div>
+
+  <div class="bigo-notes">
+    <div class="bigo-note">
+      <span class="bino-icon">💡</span>
+      <p>لإثبات أن f(x) = O(g(x)) نحتاج <strong>فقط زوجاً واحداً</strong> من الشهود C و k.</p>
+    </div>
+    <div class="bigo-note">
+      <span class="bino-icon">♾️</span>
+      <p>إذا وُجد زوج واحد من الشهود، فثمة <strong>عدد لا نهائي</strong> من الأزواج.</p>
+    </div>
+  </div>
+
+  <!-- Examples -->
+  <div class="examples-grid">
+    <div class="eg-card">
+      <div class="eg-num">مثال 1</div>
+      <div class="eg-q">أثبت أن f(x) = x² + 2x + 1 هي O(x²)</div>
+      <div class="eg-solution">
+        <p>عندما x &gt; 1:</p>
+        <ul>
+          <li>x &lt; x² → لأن x &gt; 1</li>
+          <li>1 &lt; x²</li>
+        </ul>
+        <div class="eg-chain">
+          x² + 2x + 1 ≤ x² + 2x² + x² = 4x²
+        </div>
+        <p>∴ عند x &gt; 1: |f(x)| ≤ 4|x²|</p>
+        <div class="witness-box">الشهود: C = 4, k = 1</div>
+        <p class="conclusion">∴ f(x) = O(x²) ✅</p>
+      </div>
+    </div>
+
+    <div class="eg-card">
+      <div class="eg-num">مثال 2</div>
+      <div class="eg-q">أثبت أن f(x) = 7x² هي O(x³)</div>
+      <div class="eg-solution">
+        <p><strong>طريقة 1:</strong> عند x &gt; 1:</p>
+        <div class="eg-chain">7x² ≤ 7x³</div>
+        <div class="witness-box">الشهود: C = 7, k = 1</div>
+        <hr style="border-color:rgba(255,255,255,0.1);margin:10px 0"/>
+        <p><strong>طريقة 2:</strong> عند x &gt; 7:</p>
+        <div class="eg-chain">7x² &lt; x³</div>
+        <div class="witness-box">الشهود: C = 1, k = 7</div>
+        <p class="conclusion">∴ f(x) = O(x³) ✅</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Theorems -->
+  <h3 class="sub-heading">📐 النظريات المهمة <span class="en">Important Theorems</span></h3>
+
+  <div class="theorems-grid">
+    <div class="theorem-card">
+      <div class="thm-num">نظرية 1</div>
+      <div class="thm-title">مجموع الدوال</div>
+      <div class="thm-body">
+        <p>إذا كانت f₁(x) = O(g₁(x)) و f₂(x) = O(g₂(x))، فإن:</p>
+        <div class="thm-formula">(f₁ + f₂)(x) = O(max(g₁(x), g₂(x)))</div>
+        <div class="thm-example">
+          مثال: إذا كانت f₁ = O(x²) و f₂ = O(x³)
+          <br/>→ f₁ + f₂ = <strong>O(x³)</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="theorem-card">
+      <div class="thm-num">نظرية 2</div>
+      <div class="thm-title">ضرب الدوال</div>
+      <div class="thm-body">
+        <p>إذا كانت f₁(x) = O(g₁(x)) و f₂(x) = O(g₂(x))، فإن:</p>
+        <div class="thm-formula">(f₁ · f₂)(x) = O(g₁(x) · g₂(x))</div>
+        <div class="thm-example">
+          مثال: إذا كانت f₁ = O(x) و f₂ = O(x²)
+          <br/>→ f₁ · f₂ = <strong>O(x³)</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="theorem-card">
+      <div class="thm-num">نظرية 3</div>
+      <div class="thm-title">الحدود متعددة الدرجات</div>
+      <div class="thm-body">
+        <p>إذا كانت f(x) = aₙxⁿ + aₙ₋₁xⁿ⁻¹ + ... + a₁x + a₀ ، فإن:</p>
+        <div class="thm-formula">f(x) = O(xⁿ)</div>
+        <div class="thm-example">
+          مثال: f(x) = 3x⁴ + 2x³ - x + 5
+          <br/>→ f(x) = <strong>O(x⁴)</strong>
+          <br/><small>نأخذ الحد ذو الدرجة الأعلى فقط!</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Big-O Growth Chart -->
+  <div class="chart-container">
+    <h4 class="chart-title">📊 مقارنة نمو الدوال الشائعة</h4>
+    <canvas id="growthChart" width="700" height="350"></canvas>
+    <div class="chart-legend">
+      <span class="leg-item" style="--c:#6366f1">O(1)</span>
+      <span class="leg-item" style="--c:#06b6d4">O(log n)</span>
+      <span class="leg-item" style="--c:#10b981">O(n)</span>
+      <span class="leg-item" style="--c:#f59e0b">O(n log n)</span>
+      <span class="leg-item" style="--c:#ef4444">O(n²)</span>
+      <span class="leg-item" style="--c:#8b5cf6">O(2ⁿ)</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ SECTION 7: COMPLEXITY ═══════════ -->
+<section id="sec-complexity" class="content-section">
+  <div class="section-header">
+    <div class="sec-num">07</div>
+    <div>
+      <h2 class="sec-title">تعقيد الخوارزميات <span class="en">Complexity of Algorithms</span></h2>
+      <p class="sec-sub">كيف نقيس كفاءة الخوارزمية؟</p>
+    </div>
+  </div>
+
+  <div class="complexity-types">
+    <div class="ct-card" style="--ac:#6366f1">
+      <div class="ct-icon">⏱️</div>
+      <h4>التعقيد الزمني <span class="en">Time Complexity</span></h4>
+      <p>عدد العمليات التي تؤديها الخوارزمية تقريباً بدلالة حجم الإدخال n.</p>
+      <div class="ct-ops">
+        <span>البحث → عدد المقارنات</span>
+        <span>الفرز → مقارنات العناصر</span>
+        <span>العمليات الرقمية → الضرب/القسمة</span>
+      </div>
+    </div>
+    <div class="ct-card" style="--ac:#06b6d4">
+      <div class="ct-icon">💾</div>
+      <h4>التعقيد المكاني <span class="en">Space Complexity</span></h4>
+      <p>كمية الذاكرة التي تحتاجها الخوارزمية لحل مسألة حجمها n.</p>
+    </div>
+    <div class="ct-card" style="--ac:#ef4444">
+      <div class="ct-icon">📈</div>
+      <h4>Worst Case</h4>
+      <p>الحد الأقصى لعدد العمليات في أسوأ حالة ممكنة.</p>
+    </div>
+    <div class="ct-card" style="--ac:#10b981">
+      <div class="ct-icon">📊</div>
+      <h4>Average Case</h4>
+      <p>متوسط عدد العمليات على جميع حالات الإدخال الممكنة.</p>
+    </div>
+  </div>
+
+  <!-- Bubble Sort Complexity -->
+  <div class="example-box">
+    <div class="example-tag">مثال: تعقيد فرز الفقاعة</div>
+    <div class="comp-full-calc">
+      <div class="cfc-step">
+        <div class="cfc-num">1</div>
+        <p>في التمريرة الأولى: <strong>n-1</strong> مقارنة (ننقل أكبر عنصر للآخر)</p>
+      </div>
+      <div class="cfc-step">
+        <div class="cfc-num">2</div>
+        <p>في التمريرة الثانية: <strong>n-2</strong> مقارنة</p>
+      </div>
+      <div class="cfc-step">
+        <div class="cfc-num">⋮</div>
+        <p>...</p>
+      </div>
+      <div class="cfc-step">
+        <div class="cfc-num">n-1</div>
+        <p>في التمريرة الأخيرة: <strong>1</strong> مقارنة</p>
+      </div>
+      <div class="cfc-total">
+        <p>المجموع = (n-1) + (n-2) + ... + 2 + 1</p>
+        <p>= n(n-1)/2</p>
+        <p>= <strong>O(n²)</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Matrix Multiplication -->
+  <div class="example-box">
+    <div class="example-tag">ضرب المصفوفات – Matrix Multiplication O(n³)</div>
+    <div class="two-col">
+      <div>
+        <p>ضرب مصفوفتين n×n:</p>
+        <div class="pseudo-block small">
+          <pre>for i := 1 to n
+  for j := 1 to n
+    cᵢⱼ := 0
+    for k := 1 to n
+      cᵢⱼ := cᵢⱼ + aᵢₖ · bₖⱼ</pre>
+        </div>
+      </div>
+      <div>
+        <div class="comp-calc">
+          <p>n صف × n عمود × n ضرب</p>
+          <div class="formula-box">
+            إجمالي الضربات = n × n × n = <strong>n³ = O(n³)</strong>
+          </div>
+          <p style="margin-top:8px;font-size:.85rem;color:var(--text-muted)">
+            ملاحظة: خوارزمية Strassen تُحسّن هذا إلى O(n^2.807)
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Complexity Table -->
+  <h3 class="sub-heading">📋 جدول تصنيفات التعقيد</h3>
+  <div class="complexity-table-wrapper">
+    <table class="complexity-table">
+      <thead>
+        <tr>
+          <th>التعقيد</th>
+          <th>الاسم</th>
+          <th>مثال</th>
+          <th>n=10</th>
+          <th>n=100</th>
+          <th>n=1000</th>
+          <th>الحكم</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="ct-const">
+          <td><code>O(1)</code></td>
+          <td>Constant – ثابت</td>
+          <td>الوصول لعنصر بالفهرس</td>
+          <td>1</td><td>1</td><td>1</td>
+          <td><span class="badge best">ممتاز 🏆</span></td>
+        </tr>
+        <tr class="ct-log">
+          <td><code>O(log n)</code></td>
+          <td>Logarithmic – لوغاريتمي</td>
+          <td>Binary Search</td>
+          <td>3</td><td>7</td><td>10</td>
+          <td><span class="badge good">جيد جداً ✅</span></td>
+        </tr>
+        <tr class="ct-lin">
+          <td><code>O(n)</code></td>
+          <td>Linear – خطي</td>
+          <td>Linear Search</td>
+          <td>10</td><td>100</td><td>1,000</td>
+          <td><span class="badge ok">جيد 👍</span></td>
+        </tr>
+        <tr class="ct-nlogn">
+          <td><code>O(n log n)</code></td>
+          <td>Linearithmic</td>
+          <td>Merge Sort, Quick Sort</td>
+          <td>33</td><td>664</td><td>9,966</td>
+          <td><span class="badge ok">مقبول 🔶</span></td>
+        </tr>
+        <tr class="ct-quad">
+          <td><code>O(n²)</code></td>
+          <td>Polynomial – متعدد الحدود</td>
+          <td>Bubble Sort, Insertion Sort</td>
+          <td>100</td><td>10,000</td><td>1,000,000</td>
+          <td><span class="badge bad">بطيء ⚠️</span></td>
+        </tr>
+        <tr class="ct-exp">
+          <td><code>O(bⁿ), b&gt;1</code></td>
+          <td>Exponential – أسي</td>
+          <td>Brute Force (TSP)</td>
+          <td>1,024</td><td>2^100</td><td>2^1000</td>
+          <td><span class="badge worst">غير عملي ❌</span></td>
+        </tr>
+        <tr class="ct-fact">
+          <td><code>O(n!)</code></td>
+          <td>Factorial – عاملي</td>
+          <td>Permutations</td>
+          <td>3.6M</td><td>10^157</td><td>~∞</td>
+          <td><span class="badge worst">مستحيل 💀</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Summary Pyramid -->
+  <div class="pyramid-section">
+    <h3 class="sub-heading">🏔️ هرم الكفاءة – من الأسرع للأبطأ</h3>
+    <div class="pyramid">
+      <div class="pyr-row" style="--w:120px;--c:#10b981">O(1)</div>
+      <div class="pyr-row" style="--w:180px;--c:#22c55e">O(log n)</div>
+      <div class="pyr-row" style="--w:240px;--c:#84cc16">O(n)</div>
+      <div class="pyr-row" style="--w:300px;--c:#f59e0b">O(n log n)</div>
+      <div class="pyr-row" style="--w:360px;--c:#ef4444">O(n²)</div>
+      <div class="pyr-row" style="--w:420px;--c:#9333ea">O(bⁿ)</div>
+      <div class="pyr-row" style="--w:480px;--c:#6b21a8">O(n!)</div>
+    </div>
+    <div class="pyr-labels">
+      <span>← الأسرع (Fastest)</span>
+      <span>الأبطأ (Slowest) →</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ SUMMARY SECTION ═══════════ -->
+<section class="content-section alt-bg summary-section">
+  <div class="section-header">
+    <div class="sec-num">✦</div>
+    <div>
+      <h2 class="sec-title">ملخص المحاضرة <span class="en">Lecture Summary</span></h2>
+    </div>
+  </div>
+
+  <div class="summary-grid">
+    <div class="sum-card">
+      <h4>🔍 البحث الخطي</h4>
+      <ul>
+        <li>لا يشترط ترتيب القائمة</li>
+        <li>يفحص العناصر واحداً تلو الآخر</li>
+        <li>التعقيد: <code>O(n)</code></li>
+      </ul>
+    </div>
+    <div class="sum-card">
+      <h4>🔍 البحث الثنائي</h4>
+      <ul>
+        <li>يشترط ترتيب القائمة</li>
+        <li>ينصّف المجال في كل خطوة</li>
+        <li>التعقيد: <code>O(log n)</code></li>
+      </ul>
+    </div>
+    <div class="sum-card">
+      <h4>🫧 فرز الفقاعة</h4>
+      <ul>
+        <li>يُبادل العناصر المتجاورة</li>
+        <li>تمريرات n-1 من المقارنات</li>
+        <li>التعقيد: <code>O(n²)</code></li>
+      </ul>
+    </div>
+    <div class="sum-card">
+      <h4>🃏 فرز الإدخال</h4>
+      <ul>
+        <li>يبني قائمة مرتبة تدريجياً</li>
+        <li>أفضل للقوائم الصغيرة</li>
+        <li>التعقيد: <code>O(n²)</code></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="final-quote">
+    <p>"الخوارزمية الجيدة تُحوّل المستحيل إلى ممكن"</p>
+    <span>– Dr. Marwa A. Shehata, Delta University</span>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>Discrete Mathematics · Lecture 5 · Dr. Marwa A. Shehata · Delta University for Science and Technology</p>
+</footer>
+
+<script src="lecture5.js"></script>
+</body>
+</html>
